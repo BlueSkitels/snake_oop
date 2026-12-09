@@ -1,0 +1,15 @@
+#wynikowe
+*.out
+*.o
+winsys
+a.out
+
+#debug
+core
+core.*
+
+#vs code
+.vscode/
+
+#system
+.DS_Store
