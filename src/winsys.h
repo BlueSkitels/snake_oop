@@ -21,6 +21,8 @@ public:
   virtual void paint () = 0;
   virtual bool handleEvent (int key) = 0;
   virtual void move (const CPoint & delta);
+
+  virtual void update();
 };
 
 class CWindow:public CView
@@ -62,6 +64,8 @@ public:
   void paint();
   bool handleEvent(int key);
   void insert(CView * v);
+
+  void update();
 };
 
 class CDesktop:public CGroup

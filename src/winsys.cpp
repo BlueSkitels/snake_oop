@@ -22,7 +22,7 @@ void CWindow::paint()
       printl("%c", c);
     }
 }
-
+void CView::update(){};
 bool CWindow::handleEvent(int key)
 {
   switch (key)
@@ -142,6 +142,12 @@ void CGroup::insert(CView * v)
   children.push_back(v);
 }
 
+void CGroup::update(){
+    for(list<CView * >::iterator i = children.begin(); i != children.end(); i++){
+        (*i)->update();
+    }
+}
+
 CGroup::~CGroup()
 {
   for (list< CView * >::iterator i = children.begin();
@@ -184,6 +190,11 @@ void CDesktop::run()
 
     if(c == 'q' || c == 'Q')
       break;
+
+    update();
+    update_screen();
+    paint();
+    refresh();
 
     if(c == KEY_RESIZE || handleEvent(c))
     {

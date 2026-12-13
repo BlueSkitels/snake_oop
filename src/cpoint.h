@@ -16,6 +16,7 @@ struct CPoint
     y+=delta.y;
     return *this;
   }
+  
 };
 
 struct CRect
