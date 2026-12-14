@@ -16,6 +16,12 @@ struct CPoint
     y+=delta.y;
     return *this;
   }
+    bool operator==(const CPoint& other){
+        if(x == other.x && y == other.y){
+            return true;
+        }
+        return false;
+    }
   
 };
 
