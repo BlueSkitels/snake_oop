@@ -6,6 +6,20 @@
 #include <random>
 #include <string>
 #include <vector>
+//--------UTILITY-----------
+#define MAX_INTERVAL 200u
+#define MIN_INTERVAL 20u
+
+template <typename T>
+T clamp(T value, T min, T max){
+    if(value < min) return min;
+    if(value > max) return max;
+    return value;
+}
+//---------------------------
+
+
+
 enum class ModalVariant{
     PAUSED,
     LOST

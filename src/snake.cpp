@@ -2,9 +2,6 @@
 #include "screen.h"
 #include <cstring>
 
-//TODO: create template function Clamp() for minimum interval
-
-
 CSnake::CSnake(CRect r, char _c /*=' '*/):
 	CFramedWindow(r, _c),
 	modal_window(CRect(CPoint(r.topleft.x + (r.size.x - 30)/2, r.topleft.y + (r.size.y - 14)/2),CPoint(30,14)), _c),
@@ -83,7 +80,7 @@ void CSnake::paint(){
 	gotoyx(geom.topleft.y + food.position.y, geom.topleft.x + food.position.x);
 	printl("%c",food.symbol);
 	gotoyx(geom.topleft.y - 1, geom.topleft.x);
-	printl("|SCORE: %3u|     |BEST: %3u|   |SPEED: %u|", score, best_score, movement_timer.getInterval());
+	printl("|SCORE: %3u|     |BEST: %3u|  |INTERVAL: %u|", score, best_score, movement_timer.getInterval());
 	modal_window.paint();
 	CPoint modal_size = modal_window.getSize();
 	modal_window.winGotoxy(geom.topleft.x + (geom.size.x - modal_size.x)/2, geom.topleft.y + (geom.size.y - modal_size.y)/2);
@@ -163,7 +160,7 @@ void CSnake::update(){
 	if(head == food.position){
 		score++;
 		unsigned int interval = movement_timer.getInterval();
-		unsigned int new_interval = interval * 0.98f;
+		unsigned int new_interval = clamp((unsigned int)(interval * 0.98f), MIN_INTERVAL, MAX_INTERVAL);
 		movement_timer.setInterval(new_interval);
 		eat();
 		spawnFood();
